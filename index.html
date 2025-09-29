@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ตารางการทำงานเดือนตุลาคม 2025</title>
+<style>
+  body {
+    font-family: Kanit, sans-serif;
+    margin: 20px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+  }
+  th, td{
+    border: 1px solid #999;
+    padding: 5px;
+    text-align: center;
+    font-size: 16px;
+    word-wrap: break-word;
+  }
+  th {
+    background-color: orange;
+    color: #000;
+  }
+  .yurin, .fah, .nong, .may {
+    background-color: white;
+  }
+  .off {
+    background-color: #ff9999 !important;
+  }
+  .editable {
+    cursor: pointer;
+    background-color: white;
+  }
+  #loginBox {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #aaa;
+    width: 300px;
+  }
+  #logoutBtn {
+    margin-top: 15px;
+    display: none;
+  }
+  .week-header1 { background-color: #D8BFD8; font-weight: bold; }
+  .week-header2 { background-color: #B3E5FC; font-weight: bold; }
+  .week-header3 { background-color: #E0E0E0; font-weight: bold; }
+  .week-header4 { background-color: #F8BBD0; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>ตารางการทำงานเดือนตุลาคม 2025</h2>
+
+<div id="loginBox">
+  <label>USER LOG IN: </label><br>
+  <select id="username">
+    <option value="">-- พนักงาน --</option>
+    <option value="yurin">ยูริน</option>
+    <option value="fah">ฟ้า</option>
+    <option value="nong">นงค์</option>
+    <option value="may">เมย์</option>
+  </select>
+  <br><br>
+  <input type="password" id="password" placeholder="รหัสผ่าน">
+  <button onclick="login()">Login</button>
+  <button id="logoutBtn" onclick="logout()">Logout</button>
+  <p id="loginStatus" style="color:green"></p>
+</div>
+
+<table id="workTable">
+  <tr>
+    <td></td>
+    <th>เสาร์ 27 ก.ย.</th>
+    <th>อาทิตย์ 28 ก.ย.</th>
+    <th>จันทร์ 29 ก.ย.</th>
+    <th>อังคาร 30 ก.ย.</th>
+    <th>พุธ 1 ต.ค.</th>
+    <th>พฤหัส 2 ต.ค.</th>
+    <th>ศุกร์ 3 ต.ค.</th>
+  </tr>
+
+  <!-- ตัวอย่าง สัปดาห์ที่ 1 -->
+  <tr>
+    <td class="week-header1">ยูริน</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header2">ฟ้า</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">11.00-20.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header3">นงค์</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">14.00-23.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+  </tr>
+  <tr>
+    <td class="week-header4">เมย์</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">07.00-16.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+  </tr>
+
+  <table id="workTable">
+  <tr>
+    <td></td>
+    <th>เสาร์ 4 ต.ค.</th>
+    <th>อาทิตย์ 5 ต.ค.</th>
+    <th>จันทร์ 6 ต.ค.</th>
+    <th>อังคาร 7 ต.ค.</th>
+    <th>พุธ 8 ต.ค.</th>
+    <th>พฤหัส 9 ต.ค.</th>
+    <th>ศุกร์ 10 ต.ค.</th>
+  </tr>
+  <!-- ตัวอย่าง สัปดาห์ที่ 1 -->
+  <tr>
+    <td class="week-header1">ยูริน</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header2">ฟ้า</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">11.00-20.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header3">นงค์</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">14.00-23.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+  </tr>
+  <tr>
+    <td class="week-header4">เมย์</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">07.00-16.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+  </tr>
+    <br>
+  <table id="workTable">
+      </tr>
+    <br>
+  <tr>
+    <td></td>
+    <th>เสาร์ 11 ต.ค.</th>
+    <th>อาทิตย์ 12 ต.ค.</th>
+    <th>จันทร์ 13 ต.ค.</th>
+    <th>อังคาร 14 ต.ค.</th>
+    <th>พุธ 15 ต.ค.</th>
+    <th>พฤหัส 16 ต.ค.</th>
+    <th>ศุกร์ 17 ต.ค.</th>
+  </tr>
+  <!-- ตัวอย่าง สัปดาห์ที่ 1 -->
+  <tr>
+    <td class="week-header1">ยูริน</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header2">ฟ้า</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">11.00-20.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header3">นงค์</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">14.00-23.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+  </tr>
+  <tr>
+    <td class="week-header4">เมย์</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">07.00-16.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+  </tr>
+    <table id="workTable">
+      </tr>
+    <br>
+  <tr>
+    <td></td>
+    <th>เสาร์ 18 ต.ค.</th>
+    <th>อาทิตย์ 19 ต.ค.</th>
+    <th>จันทร์ 20 ต.ค.</th>
+    <th>อังคาร 21 ต.ค.</th>
+    <th>พุธ 22 ต.ค.</th>
+    <th>พฤหัส 23 ต.ค.</th>
+    <th>ศุกร์ 24 ต.ค.</th>
+  </tr>
+  <!-- ตัวอย่าง สัปดาห์ที่ 1 -->
+  <tr>
+    <td class="week-header1">ยูริน</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header2">ฟ้า</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">11.00-20.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header3">นงค์</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">14.00-23.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+  </tr>
+  <tr>
+    <td class="week-header4">เมย์</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">07.00-16.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+  </tr>
+    <table id="workTable">
+      </tr>
+    <br>
+  <tr>
+    <td></td>
+    <th>เสาร์ 25 ต.ค.</th>
+    <th>อาทิตย์ 26 ต.ค.</th>
+    <th>จันทร์ 27 ต.ค.</th>
+    <th>อังคาร 28 ต.ค.</th>
+    <th>พุธ 29 ต.ค.</th>
+    <th>พฤหัส 30 ต.ค.</th>
+    <th>ศุกร์ 31 ต.ค.</th>
+  </tr>
+  <!-- ตัวอย่าง สัปดาห์ที่ 1 -->
+  <tr>
+    <td class="week-header1">ยูริน</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+    <td class="yurin">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header2">ฟ้า</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">11.00-20.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+    <td class="fah">14.00-23.00</td>
+  </tr>
+  <tr>
+    <td class="week-header3">นงค์</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">14.00-23.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+    <td class="nong">07.00-16.00</td>
+  </tr>
+  <tr>
+    <td class="week-header4">เมย์</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">11.00-20.00</td>
+    <td class="may">07.00-16.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">08.00-17.00</td>
+    <td class="may">11.00-20.00</td>
+  </tr>
+</table>
+
+<script>
+  let currentUser = null;
+  const passwords = {
+    "yurin": "yu1234",
+    "fah": "f2345",
+    "nong": "90s04",
+    "may": "m4567"
+  };
+
+  function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    if (passwords[user] && passwords[user] === pass) {
+      currentUser = user;
+      document.getElementById("loginStatus").textContent = "เข้าสู่ระบบเป็น " + user;
+      document.getElementById("logoutBtn").style.display = "inline";
+      enableEditing();
+    } else {
+      alert("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง");
+    }
+  }
+
+  function logout() {
+    currentUser = null;
+    document.getElementById("loginStatus").textContent = "";
+    document.getElementById("logoutBtn").style.display = "none";
+    disableEditing();
+  }
+
+  function enableEditing() {
+    disableEditing();
+    if (!currentUser) return;
+    const cells = document.querySelectorAll("td." + currentUser);
+    cells.forEach(cell => {
+      cell.contentEditable = true;
+      cell.classList.add("editable");
+
+      // ตรวจจับการแก้ไข
+      cell.addEventListener("input", checkOffStatus);
+      cell.addEventListener("blur", checkOffStatus);
+    });
+  }
+
+  function disableEditing() {
+    const allCells = document.querySelectorAll("td");
+    allCells.forEach(cell => {
+      cell.contentEditable = false;
+      cell.classList.remove("editable");
+      cell.removeEventListener("input", checkOffStatus);
+      cell.removeEventListener("blur", checkOffStatus);
+    });
+  }
+
+  function checkOffStatus(e) {
+    const cell = e.target;
+    if (cell.textContent.trim().toUpperCase() === "OFF") {
+      cell.classList.add("off");
+    } else {
+      cell.classList.remove("off");
+    }
+  }
+</script>
+
+</body>
+</html>
